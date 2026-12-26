@@ -1,0 +1,40 @@
+
+.rain-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rain-drop {
+  position: absolute;
+  top: -100px;
+  width: 1px;
+  height: 65px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(180, 220, 255, 0.65)
+  );
+
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+
+  to {
+    transform: translate3d(-180px, calc(100vh + 200px), 0)
+      rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-container {
+    display: none;
+  }
+}

@@ -1,0 +1,288 @@
+
+/* ========================================
+   REBECCA — NIGHT CITY BILLBOARD
+======================================== */
+
+.rebecca-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rebecca-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 260px;
+  height: 650px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #100b20;
+  transform-origin: 0 0;
+
+  transform: matrix3d(
+    2.04879975, 0.507103219, 0, 0.000909405275,
+    -0.139319202, 0.939886390, 0, -0.000154545325,
+    0, 0, 1, 0,
+    1355.75598, 22.2277908, 0, 1
+  );
+
+  opacity: 0.92;
+}
+
+/* RETRATO */
+
+.city-background .rebecca-portrait {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+
+  filter: brightness(0.85) contrast(1.08) saturate(1.12);
+}
+
+/* ILUMINACIÓN */
+
+.rebecca-gradient {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #100b2030,
+      transparent 20%,
+      transparent 35%,
+      #100b2090 55%,
+      #100b20ed 75%,
+      #100b20 100%
+    ),
+    linear-gradient(
+      135deg,
+      #ff168d20,
+      transparent 50%,
+      #00d9f525
+    );
+}
+
+/* CABECERA */
+
+.rebecca-header {
+  position: absolute;
+  top: 65px;
+  left: 14px;
+  right: 14px;
+
+  padding: 8px 6px;
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: #00d9f5;
+
+  background: #100b2080;
+  border-bottom: 2px solid #ff168d;
+
+  text-shadow: 0 0 5px #00d9f550;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.rebecca-content {
+  position: absolute;
+  bottom: 155px;
+  left: 14px;
+  right: 14px;
+}
+
+.rebecca-status {
+  display: inline-block;
+
+  padding: 5px 8px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  background: #00d9f5;
+  color: #100b20;
+}
+
+.rebecca-content h2 {
+  margin-top: 12px;
+
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 39px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1px;
+  line-height: 1;
+
+  color: #ffe600;
+  transform: skewX(-4deg);
+
+  text-shadow:
+    1px 1px #ff168d50,
+    0 0 8px #ffe60020;
+}
+
+.rebecca-content p {
+  margin-top: 12px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  color: #00d9f5;
+}
+
+.rebecca-line {
+  height: 2px;
+  margin-top: 12px;
+
+  background: linear-gradient(
+    90deg,
+    #ff168d,
+    #00d9f5,
+    transparent
+  );
+}
+
+.rebecca-tribute {
+  display: block;
+  margin-top: 10px;
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  color: #d9e5ff;
+}
+
+/* DECORACIONES */
+
+.rebecca-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rebecca-barcode {
+  width: 85px;
+  height: 18px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #d9e5ff 0px,
+    #d9e5ff 2px,
+    transparent 2px,
+    transparent 5px,
+    #d9e5ff 5px,
+    #d9e5ff 6px,
+    transparent 6px,
+    transparent 10px
+  );
+
+  opacity: 0.65;
+}
+
+.rebecca-hazard {
+  width: 70px;
+  height: 18px;
+
+  background: repeating-linear-gradient(
+    135deg,
+    #ffe600 0px,
+    #ffe600 8px,
+    #100b20 8px,
+    #100b20 16px
+  );
+}
+
+/* TEXTURA DE PANTALLA */
+
+.rebecca-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    #100b2040 3px,
+    #00d9f518 4px
+  );
+
+  pointer-events: none;
+}
+
+/* BARRIDO ELECTRÓNICO */
+
+.rebecca-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 65px;
+  z-index: 5;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #ff168d15,
+    #00d9f540,
+    transparent
+  );
+
+  pointer-events: none;
+
+  animation: rebecca-sweep 9s linear infinite;
+  animation-delay: -3s;
+}
+
+@keyframes rebecca-sweep {
+  0% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(650px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rebecca-screen::after {
+    display: none;
+    animation: none;
+  }
+}
